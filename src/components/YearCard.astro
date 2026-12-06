@@ -1,0 +1,45 @@
+---
+interface Props {
+  year: number;
+  count: number;
+}
+
+const { year, count } = Astro.props;
+---
+
+<section class="year-card">
+  <header>
+    <h2>{year}</h2>
+    <span>{count} activities</span>
+  </header>
+
+  <div class="activities">
+    <slot />
+  </div>
+</section>
+
+<style>
+    .year-card {
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+
+    header span {
+      color: var(--color-muted);
+      font-size: 0.85rem;
+    }
+</style>

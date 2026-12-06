@@ -1,0 +1,66 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  category: string;
+  location?: string;
+  link?: string;
+}
+
+const {
+  title,
+  date,
+  category,
+  location,
+  link
+} = Astro.props;
+
+const formatted_date = date.toLocaleDateString(
+  "en-GB",
+  {
+    day: "numeric",
+    month: "long"
+  }
+);
+---
+
+<div class="activity">
+  <div class="activity-header">
+    <span class="category">{category}</span>
+    <span class="date">{formatted_date}</span>
+  </div>
+
+  <h3>
+    {link ? <a href={link}>{title}</a> : title}
+  </h3>
+
+  {location && <p class="location">{location}</p>}
+
+  <div class="description">
+    <slot />
+  </div>
+</div>
+
+<style>
+    .activity {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    h3 {
+      margin: 0.5rem 0;
+      font-size: 1.05rem;
+    }
+
+    .location {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+</style>

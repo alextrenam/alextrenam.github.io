@@ -1,0 +1,50 @@
+---
+const navigation_items = [
+    { name: "Home", href: "/" },
+    { name: "Research", href: "/research/" },
+    { name: "Publications", href: "/publications/" },
+    { name: "Activities", href: "/activities/" },
+    { name: "Contact", href: "/contact/" },
+];
+---
+
+<nav>
+    <a class="logo" href="/">Alex Trenam</a>
+
+    <div class="navigation-links">
+        {navigation_items.map((item) => (
+            <a href={item.href}>{item.name}</a>
+        ))}
+    </div>
+</nav>
+
+<style>
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 0;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .navigation-links {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .navigation-links a {
+        text-decoration: none;
+        color: #666;
+        transition: color 0.2s ease;
+    }
+
+    .navigation-links a:hover {
+        color: #111;
+    }
+</style>

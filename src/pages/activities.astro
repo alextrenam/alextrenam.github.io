@@ -1,0 +1,82 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import YearCard from "../components/YearCard.astro";
+import ActivityCard from "../components/ActivityCard.astro";
+
+import { getCollection, render } from "astro:content";
+
+// Load all activities
+const activities = await getCollection("activities");
+
+// Sort activities by date, newest first
+activities.sort(
+  (activity_a, activity_b) =>
+    activity_b.data.date.getTime() -
+      activity_a.data.date.getTime()
+);
+
+// Group activities by year
+const activities_by_year = Object.groupBy(
+  activities,
+  activity => activity.data.date.getFullYear()
+);
+
+// Sort years, newest first
+const years = Object.keys(activities_by_year)
+  .map(Number)
+  .sort((year_a, year_b) => year_b - year_a);
+
+// Render Markdown content
+const rendered_activities = await Promise.all(
+  activities.map(async activity => ({
+    ...activity,
+    Content: (await render(activity)).Content
+  }))
+);
+
+// Create lookup by activity ID
+const rendered_activities_by_id = Object.fromEntries(
+  rendered_activities.map(activity => [
+    activity.id,
+    activity
+  ])
+);
+---
+
+<MainLayout title="Activities | Alex Trenam">
+  <main>
+    <h1>Activities</h1>
+    <p>
+      A selection of my research activities, presentations, conferences, and other engagements.
+    </p>
+
+    <p>
+      TO DO:
+      <ul>
+	<li>
+	  Add filtering by activity type (e.g. to only show comferences)
+	</li>
+	<li>
+	  Add colours and icons for activity types
+	</li>
+	<li>
+	  Make years collapseable (default to only current year open?)
+	</li>
+      </ul>
+    </p>
+
+    {years.map(year => (
+            <YearCard year={year} count={activities_by_year[year]!.length}>
+              {activities_by_year[year]!.map(activity => {
+            const rendered_activity = rendered_activities_by_id[activity.id];
+	    
+            return (
+                <ActivityCard {...activity.data}>
+                  <rendered_activity.Content />
+                </ActivityCard>
+            );
+        })}
+            </YearCard>
+        ))}
+  </main>
+</MainLayout>

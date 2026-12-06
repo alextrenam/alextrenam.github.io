@@ -1,0 +1,73 @@
+---
+interface Props {
+  title: string;
+  author: string;
+  date: Date;
+  journal: string;
+  volume?: string;
+  number?: string;
+  pages?: string;
+  doi?: string;
+}
+
+const {
+  title,
+  author,
+  date,
+  journal,
+  volume,
+  number,
+  pages,
+  doi
+} = Astro.props;
+
+const formatted_date = date.toLocaleDateString(
+  "en-GB",
+  {
+    day: "numeric",
+    month: "long"
+  }
+);
+---
+
+<div class="publication">
+  <div class="publication-header">
+    <h3>
+      {doi ? <a href=https://doi.org/{doi}>{title}</a> : title}
+    </h3>
+    <span class="date">{formatted_date}</span>
+  </div>
+
+  <span class="author">{author}</span>
+
+  <div class="citation-info">
+    <span class="journal">{journal}</span>
+  </div>
+  <div class="description">
+    <slot />
+  </div>
+</div>
+
+<style>
+    .publication {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .publication-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    h3 {
+      margin: 0.5rem 0;
+      font-size: 1.05rem;
+    }
+
+    .journal {
+      font-size: 0.9rem;
+      color: var(--color-muted);
+    }
+</style>
