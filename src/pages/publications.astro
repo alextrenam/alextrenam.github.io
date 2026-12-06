@@ -11,14 +11,15 @@ const publications = await getCollection("publications");
 // Sort publications by date, newest first
 publications.sort(
   (publication_a, publication_b) =>
-    publication_b.data.date.getTime() -
-      publication_a.data.date.getTime()
+    publication_b.data.year - publication_a.data.year ||
+    (publication_b.data.month ?? 0) -
+      (publication_a.data.month ?? 0)
 );
 
 // Group publications by year
 const publications_by_year = Object.groupBy(
   publications,
-  publication => publication.data.date.getFullYear()
+  publication => publication.data.year
 );
 
 // Sort years, newest first
@@ -46,18 +47,17 @@ const rendered_publications_by_id = Object.fromEntries(
 <MainLayout title="Publications | Alex Trenam">
   <main>
     <h3>Publications</h3>
+    
+    TO DO:
     <ul>
       <li>
-	B. S. Ashby, G. R. Barrenechea, A. Lukyanov, T. Pryer, <b>A. Trenam</b>, "A finite element method for a non-Newtonian dilute polymer fluid", <i>ESAIM: Mathematical Modelling and Numerical Analysis</i>, vol. 60, pp. 2683-2720, 2026. DOI <a href="https://doi.org/10.1051/m2an/2026074" target="blank">10.1051/m2an/2026074</a>.
+	Read in from bib file?
       </li>
       <li>
-	G. R. Barrenechea, T. Pryer, <b>A. Trenam</b>, "A nodally bound-preserving discontinuous Galerkin method for the drift-diffusion equation", <i>Journal of Computational and  Applied Mathematics</i>, vol. 470, p. 116670, 2025. DOI: <a href="https://doi.org/10.1016/j.cam.2025.116670" target="blank">10.1016/j.cam.2025.116670</a>.
+	Short (layperson) description that can be clicked to expand to full abstract
       </li>
       <li>
-	A. Pim, T. Pryer, <b>A. Trenam</b>, "Optimal control of a kinetic equation", 2024. <i>Under review, arXiv:</i> <a href="https://arxiv.org/abs/2412.10747" target="blank">2412.10747</a>.
-      </li>
-      <li>
-	<b>A. Trenam</b>, C. Aza, C. Jones, G. Lawrence, L. Harper, A. Rhead, E. G. Loukaides, R. Butler, "An Analytical Model for Wrinkle-free Forming of Composite Laminates", <i>Composites Part A: Applied Science and Manufacturing</i>, vol. 186, p. 108386, 2024. DOI: <a href="https://doi.org/10.1016/j.compositesa.2024.108386" target="blank">10.1016/j.compositesa.2024.108386</a>.
+	Sort citation information (I've created citation-info div class so can do stuff with that) --- also click to show?
       </li>
     </ul>
     

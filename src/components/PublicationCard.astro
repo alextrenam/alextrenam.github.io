@@ -2,43 +2,77 @@
 interface Props {
   title: string;
   author: string;
-  date: Date;
+  year: number;
+  month: number;
   journal: string;
   volume?: string;
   number?: string;
   pages?: string;
   doi?: string;
+  arxiv?: string;
 }
 
 const {
   title,
   author,
-  date,
+  year,
+  month,
   journal,
   volume,
   number,
   pages,
-  doi
+  doi,
+  arxiv
 } = Astro.props;
 
-const formatted_date = date.toLocaleDateString(
-  "en-GB",
-  {
-    day: "numeric",
-    month: "long"
-  }
-);
+const authors = author.split(" and ");
+
+const month_name = month
+    ? new Date(year, month - 1).toLocaleString(
+        "en-GB",
+        { month: "long" }
+    )
+    : undefined;
+
+const formatted_date = month_name
+    ? `${month_name} ${year}`
+  : `${year}`;
 ---
 
 <div class="publication">
   <div class="publication-header">
     <h3>
-      {doi ? <a href=https://doi.org/{doi}>{title}</a> : title}
+      {doi
+? <a
+  href=`https://doi.org/${doi}`
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  {title}
+</a>
+: arxiv
+? <a
+  href=`https://arxiv.org/abs/${arxiv}`
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  {title}
+</a>
+ : title}
     </h3>
     <span class="date">{formatted_date}</span>
   </div>
 
-  <span class="author">{author}</span>
+  <span class="author">
+    {authors.map((author_name, index) => (
+        <>
+          {index > 0 && ", "}
+          {author_name === "A. Trenam"
+                ? <strong>{author_name}</strong>
+                : author_name}
+        </>
+    ))}
+  </span>
 
   <div class="citation-info">
     <span class="journal">{journal}</span>

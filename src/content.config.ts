@@ -31,12 +31,14 @@ const publications = defineCollection({
   schema: z.object({
     title: z.string(),
     author: z.string(),
-    date: z.date(),
+    year: z.number().int(),
+    month: z.number().int().min(1).max(12),
     journal: z.string(),
     volume: z.string().optional(),
     number: z.string().optional(),
     pages: z.string().optional(),
     doi: z.string().optional(),
+    arxiv: z.string().optional(),
   }),
 });
 
