@@ -75,10 +75,17 @@ const formatted_date = month_name
   </span>
 
   <div class="citation-info">
-    <span class="journal">{journal}</span>
+    <span class="journal">
+      {journal}{volume || number ? ` (${[volume, number].filter(Boolean).join(", ")})` : ""}
+    </span>
   </div>
   <div class="description">
-    <slot />
+    <details>
+      <summary>
+	Abstract
+      </summary>
+      <slot />
+    </details>      
   </div>
 </div>
 
@@ -103,5 +110,28 @@ const formatted_date = month_name
     .journal {
       font-size: 0.9rem;
       color: var(--color-muted);
+    }
+    
+    details summary {
+        cursor: pointer;
+        list-style: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--accent);
+    }
+
+    details summary::-webkit-details-marker {
+        display: none;
+    }
+
+    details summary::before {
+        content: "▶";
+        font-size: 0.7em;
+        transition: transform 0.2s ease;
+    }
+
+    details[open] summary::before {
+        transform: rotate(90deg);
     }
 </style>

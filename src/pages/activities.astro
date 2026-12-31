@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import YearCard from "../components/YearCard.astro";
+import ActivitySectionCard from "../components/ActivitySectionCard.astro";
 import ActivityCard from "../components/ActivityCard.astro";
 
 import { getCollection, render } from "astro:content";
@@ -54,7 +54,7 @@ const rendered_activities_by_id = Object.fromEntries(
       TO DO:
       <ul>
 	<li>
-	  Add filtering by activity type (e.g. to only show comferences)
+	  Add filtering by activity type (e.g. to only show conferences)
 	</li>
 	<li>
 	  Add colours and icons for activity types
@@ -62,11 +62,14 @@ const rendered_activities_by_id = Object.fromEntries(
 	<li>
 	  Make years collapseable (default to only current year open?)
 	</li>
+	<li>
+	  Check and update entry details (e.g. PhD completion date)
+	</li>
       </ul>
     </p>
 
     {years.map(year => (
-            <YearCard year={year} count={activities_by_year[year]!.length}>
+            <ActivitySectionCard year={year} count={activities_by_year[year]!.length}>
               {activities_by_year[year]!.map(activity => {
             const rendered_activity = rendered_activities_by_id[activity.id];
 	    
@@ -76,7 +79,7 @@ const rendered_activities_by_id = Object.fromEntries(
                 </ActivityCard>
             );
         })}
-            </YearCard>
+            </ActivitySectionCard>
         ))}
   </main>
 </MainLayout>

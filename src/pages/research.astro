@@ -1,10 +1,28 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro"
+import ResearchSectionCard from "../components/ResearchSectionCard.astro"
+import { Content as ChargedParticleTransport } from "../content/research/charged_particle_transport.md"
 ---
 
 <MainLayout title="Research | Alex Trenam">
-  <h3>Research</h3>
-  <p>
-    Coming soon...
-  </p>
+  <h1>Research</h1>
+
+  <ResearchSectionCard
+    id="charged-particle-transport"
+    title="Charged particle transport"
+  >
+    <ChargedParticleTransport/>
+  </ResearchSectionCard>
+  
+  <ResearchSectionCard
+    id="viscoelastic-fluids"
+    title="Viscoelastic fluid flows"
+  >
+  </ResearchSectionCard>
+  
+  <ResearchSectionCard
+    id="hypocoercive-optimal-control"
+    title="Optimal control with hypocoercive operators"
+  >
+  </ResearchSectionCard>
 </MainLayout>

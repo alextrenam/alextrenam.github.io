@@ -1,0 +1,26 @@
+---
+import SectionCard from "./SectionCard.astro";
+
+interface Props {
+  year: number;
+  count: number;
+}
+
+const { year, count } = Astro.props;
+---
+
+<SectionCard
+  title={year}
+  spanContent={count > 1 ? `${count} publications` : `${count} publication`}
+>
+  <div class="publications">
+    <slot />
+  </div>
+</SectionCard>
+
+<style>
+    .count {
+        font-size: 2rem;
+        font-weight: 600;
+    }
+</style>

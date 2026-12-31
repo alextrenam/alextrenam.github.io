@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro"
-import YearCard from "../components/YearCard.astro";
+import PublicationSectionCard from "../components/PublicationSectionCard.astro";
 import PublicationCard from "../components/PublicationCard.astro";
 
 import { getCollection, render } from "astro:content";
@@ -46,23 +46,10 @@ const rendered_publications_by_id = Object.fromEntries(
 
 <MainLayout title="Publications | Alex Trenam">
   <main>
-    <h3>Publications</h3>
-    
-    TO DO:
-    <ul>
-      <li>
-	Read in from bib file?
-      </li>
-      <li>
-	Short (layperson) description that can be clicked to expand to full abstract
-      </li>
-      <li>
-	Sort citation information (I've created citation-info div class so can do stuff with that) --- also click to show?
-      </li>
-    </ul>
+    <h1>Publications</h1>
     
     {years.map(year => (
-            <YearCard year={year} count={publications_by_year[year]!.length}>
+            <PublicationSectionCard year={year} count={publications_by_year[year]!.length}>
               {publications_by_year[year]!.map(publication => {
             const rendered_publication = rendered_publications_by_id[publication.id];
 	    
@@ -72,7 +59,7 @@ const rendered_publications_by_id = Object.fromEntries(
                 </PublicationCard>
             );
         })}
-            </YearCard>
+            </PublicationSectionCard>
         ))}
   </main>
 </MainLayout>
